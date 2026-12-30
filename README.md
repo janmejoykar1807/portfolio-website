@@ -1,43 +1,40 @@
 # Janmejoy Kar - Portfolio Website
 
-This is a professional and interactive portfolio website built using **React**. It showcases the experience, education, and achievements of **Janmejoy Kar**, a Data Scientist with expertise in Cloud Computing, Data Engineering, and Deep Learning.
+Live site: https://janmejoykar-portfolio.vercel.app/
 
-## 🚀 Live Demo
+The page opens on a desk seen from above. Scrolling zooms into the picture on the paper, then a car drives through a city from sunrise to night. Each clock-ring gate is a portal into the next time of day, and each stop shows part of the resume, oldest first. After the night stop the view returns to the desk.
 
-Deploy this project using [Vercel](https://vercel.com). Once deployed, you'll receive a public URL.
+"Read as a page" shows everything as plain text with full details. It is the default for visitors who have reduced motion turned on, and the fallback when 3D graphics are not available.
 
-## 🛠 Tech Stack
+## Files
 
-- React (Create React App)
-- CSS
-- [Lucide Icons](https://lucide.dev/icons/)
-- Git + GitHub
-- Vercel (for deployment)
+Everything the site serves is in `public/`. There is no build step.
 
-## 📦 Installation
+| File | What it holds |
+| --- | --- |
+| `index.html` | All text. Each `<section class="stop">` is one stop; `data-d` is its position on the road |
+| `style.css` | Panels, navigation and page view |
+| `main.js` | Scrolling, camera, times of day, portals |
+| `world.js` | Road, city, road signs, project screens, gates |
+| `desk.js` | Opening and closing desk scene |
+| `car.js`, `textures.js` | The car and the drawn surface textures |
+| `assets/` | Car model, desk photographs, link preview image |
+| `vendor/` | three.js r180 (MIT) |
 
-Clone the repo and install dependencies:
+When you change a job, project or certification, update the text in `index.html` and the matching sign in `world.js`. The short job list on the desk paper is in `desk.js`.
+
+## Run it locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/portfolio-website.git
-cd portfolio-website
-npm install
 npm start
 ```
 
-## 🚀 Deployment Instructions (Vercel)
+## Deployment
 
-1. Push this project to your GitHub account.
-2. Go to [https://vercel.com](https://vercel.com)
-3. Click **"New Project"** and select your `portfolio-website` repository.
-4. Leave the default settings (React) and click **Deploy**.
-5. Your site will be live on a `.vercel.app` domain!
+Vercel serves `public/` as it is (see `vercel.json`). Merging into `master` updates the live site.
 
-## 📧 Contact
+## Credits
 
-- **Email**: janmejoy1807@gmail.com  
-- **LinkedIn**: [linkedin.com/in/janmejoy-kar-849756196](https://linkedin.com/in/janmejoy-kar-849756196)
-
----
-
-Feel free to fork, customize, and share!
+- Car: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified. The license requires the credit line at the end of the site, so please keep it.
+- 3D: [three.js](https://threejs.org), MIT license. `vendor/GLTFLoader.js` has a small local change, marked in the file.
+- Desk photographs: generated with Canva.
